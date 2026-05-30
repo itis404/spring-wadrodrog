@@ -1,0 +1,26 @@
+type: http_request
+model: http_request
+id: rq_w7tJRyCiiG
+createdAt: 2026-05-20T21:06:58.345792419
+updatedAt: 2026-05-20T21:07:27.376174850
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_eCH3qNQiiu
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "name": "tset"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: mNH60H0wm7
+method: DELETE
+name: Delete profile
+sortPriority: 0.004
+url: http://localhost:8080/api/v1/profile/1
+urlParameters: []

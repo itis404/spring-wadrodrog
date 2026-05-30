@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:with="content=~{::body},
+               scripts=~{::scripts},
+               styles=~{::styles}">
+<head th:replace="~{fragments/layout :: head(title='Лента', styles=${styles})}">
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/app.css}">
+    </th:block>
+    <th:block th:fragment="scripts">
+        <script th:src="@{/js/common.js}"></script>
+        <script th:src="@{/js/profile.js}"></script>
+        <script th:src="@{/js/app.js}"></script>
+    </th:block>
+</head>
+<body>
+<main>
+    <div class="column subscriptions">
+        <div class="profile-controls-wrapper">
+            <label>
+                Профиль:
+                <select id="profile-select">
+                    <option th:each="profile : ${profiles}"
+                            th:value="${profile.id}"
+                            th:text="${profile.name}"
+                            th:selected="${profile.id == selectedProfile}"></option>
+                </select>
+            </label>
+            <details>
+                <summary>Управление профилями</summary>
+                <span id="profile-error" class="error-message"></span>
+                <label>
+                    <input id="profile-name-field" type="text" placeholder="Название профиля"/>
+                    <button id="rename-profile">Переименовать</button>
+                    <button id="create-profile">Создать</button>
+                    <button id="delete-profile">Удалить</button>
+                </label>
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <button type="submit">Выход</button>
+                </form>
+            </details>
+        </div>
+        <details class="subscribe-controls">
+            <summary>Добавить подписку</summary>
+            <span id="subscription-error" class="error-message"></span>
+            <label>
+                <input id="subscription-name-field" type="text" placeholder="Название"/>
+            </label>
+            <label>
+                <input id="subscription-url-field" type="text" placeholder="Ссылка"/>
+            </label>
+            <button id="subscribe-button">Подписаться</button>
+        </details>
+        <ul id="subscriptions-list" class="subscriptions">
+        </ul>
+    </div>
+    <div class="column reader">
+        <div class="panel news">
+            <div class="inbox-controls sticky">
+                <button id="refresh-inbox-button" title="Обновить"><span class="icon icon-refresh"></span></button>
+                <button id="mark-as-read-button" title="Отметить всё как прочитанное"><span class="icon icon-mark-email-read"></span></button>
+                <button id="unsubscribe-button" title="Отписаться"><span class="icon icon-delete-forever"></span></button>
+                <button id="prev-button" title="Предыдущая страница"><span class="icon icon-arrow-back"></span></button>
+                <span id="page-counter">1</span>
+                <button id="next-button" title="Следующая страница"><span class="icon icon-arrow-forward"></span></button>
+            </div>
+            <ul id="inbox-list" class="inbox">
+            </ul>
+        </div>
+        <div class="panel article">
+            <div class="inbox-controls sticky">
+                <button id="mark-as-unread-button" title="Отметить как непрочитанное"><span class="icon icon-mark-email-unread"></span></button>
+                <button id="delete-message-button" title="Удалить"><span class="icon icon-delete"></span></button>
+            </div>
+            <article id="article" style="display: none;">
+                <h1><a id="article-title" href="" target="_blank"></a></h1>
+                <span class="icon icon-calendar-month"></span><time id="article-published"></time>
+                <span id="article-author-wrapper">
+                    • <span class="icon icon-article-person"></span>
+                    <span id="article-author"></span>
+                </span>
+                <span id="article-categories-wrapper">
+                    • <span class="icon icon-category"></span>
+                    <span id="article-categories"></span>
+                </span>
+                <span id="article-external-attributes"></span>
+                <p id="article-summary"></p>
+                <p id="article-contents"></p>
+            </article>
+        </div>
+    </div>
+</main>
+</body>
+</html>

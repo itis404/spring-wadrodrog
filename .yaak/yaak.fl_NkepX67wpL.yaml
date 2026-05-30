@@ -1,0 +1,13 @@
+type: folder
+model: folder
+id: fl_NkepX67wpL
+createdAt: 2026-05-25T15:08:43.364062917
+updatedAt: 2026-05-25T15:08:46.425130928
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: Inbox
+sortPriority: 6000.0

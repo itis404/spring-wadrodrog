@@ -1,0 +1,13 @@
+type: folder
+model: folder
+id: fl_mHNDAejGnC
+createdAt: 2026-05-23T20:17:59.087016593
+updatedAt: 2026-05-25T15:08:46.403493537
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: Subscription
+sortPriority: 4000.0

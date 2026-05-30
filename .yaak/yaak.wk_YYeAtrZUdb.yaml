@@ -1,0 +1,22 @@
+type: workspace
+model: workspace
+id: wk_YYeAtrZUdb
+createdAt: 2026-05-04T12:04:10.453774043
+updatedAt: 2026-05-30T13:15:28.338466371
+authentication: {}
+authenticationType: null
+description: ''
+headers:
+- enabled: true
+  name: X-CSRF-TOKEN
+  value: REDACTED
+  id: jwsb84WxM9
+- enabled: true
+  name: ''
+  value: ''
+  id: GBxCdfZXtE
+name: hungry-feed
+encryptionKeyChallenge: null
+settingValidateCertificates: true
+settingFollowRedirects: true
+settingRequestTimeout: 0

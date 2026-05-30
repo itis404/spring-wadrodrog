@@ -1,0 +1,13 @@
+type: folder
+model: folder
+id: fl_eCH3qNQiiu
+createdAt: 2026-05-20T20:44:48.740903373
+updatedAt: 2026-05-25T15:08:46.384568742
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: Profile
+sortPriority: 2000.0

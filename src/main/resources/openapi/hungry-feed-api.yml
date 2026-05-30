@@ -1,0 +1,937 @@
+openapi: 3.1.0
+info:
+  title: Hungry Feed API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local dev server
+
+security:
+  - cookieAuth: [ ]
+
+paths:
+  /session:
+    post:
+      summary: Получить токен сессии
+      operationId: login
+      security: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSessionRequest"
+      responses:
+        "201":
+          description: Сессия успешно создана
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                examples:
+                  - SESSION_TOKEN=abc123; Path=/; HttpOnly
+        "400":
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "401":
+          description: Недействительные данные
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    get:
+      summary: Получить информацию о сессии
+      operationId: getSession
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionInfo"
+        "401":
+          description: Нет аутентификации
+    delete:
+      summary: Отозвать сессию
+      operationId: logout
+      responses:
+        "204":
+          description: Сессия отозвана
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+                examples:
+                  - SESSION_TOKEN=; Path=/; Max-Age=0
+        "401":
+          description: Нет аутентификации
+  /profile:
+    post:
+      summary: Создать профиль
+      operationId: createProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProfileRequest"
+      responses:
+        "201":
+          description: Профиль успешно создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileInfo"
+        "400":
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "401":
+          description: Не авторизован
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    get:
+      summary: Получить список профилей
+      operationId: listProfiles
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProfileInfo"
+        "401":
+          description: Не авторизован
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /profile/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID профиля
+        schema:
+          type: integer
+    get:
+      summary: Получить информацию о профиле
+      operationId: getProfile
+      tags:
+        - Profile
+      responses:
+        "200":
+          description: Информация о профиле
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileInfo"
+        "404":
+          description: Профиль не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Не авторизован
+    patch:
+      summary: Обновить информацию о профиле
+      operationId: updateProfile
+      tags:
+        - Profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileInfo"
+        "400":
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "404":
+          description: Профиль не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Не авторизован
+    delete:
+      summary: Удалить профиль
+      operationId: deleteProfile
+      tags:
+        - Profile
+      responses:
+        "204":
+          description: Профиль успешно удалён
+        "404":
+          description: Профиль не найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "401":
+          description: Не авторизован
+
+  /link:
+    get:
+      summary: Получить все ссылки (только администраторы)
+      operationId: listLinks
+      tags:
+        - Link
+      parameters:
+        - name: pending
+          in: query
+          schema:
+            type: boolean
+          description: "Показать только ссылки, требующие (true) или не требующие (false) обновления"
+      responses:
+        "200":
+          description: Ссылки успешно получены
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LinkInfo"
+        "401":
+          description: Не авторизован
+        "403":
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      summary: Добавить ссылку и получить информацию о ней (только администраторы)
+      operationId: addLink
+      tags:
+        - Link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddLinkRequest"
+      responses:
+        "201":
+          description: Ссылка успешно добавлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkUpdateReport"
+        "400":
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "401":
+          description: Не авторизован
+        "403":
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Ссылка уже добавлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Не удалось обновить ссылку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /link/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID ссылки
+        schema:
+          type: integer
+          format: int64
+    get:
+      summary: Получить информацию о ссылке (только администраторы)
+      operationId: getLinkInfo
+      tags:
+        - Link
+      responses:
+        "200":
+          description: Ссылка успешно получена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkInfo"
+        "401":
+          description: Не авторизован
+        "403":
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Ссылка не найдена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      summary: Принудительно обновить ссылку (только администраторы)
+      operationId: updateLink
+      tags:
+        - Link
+      responses:
+        "200":
+          description: Ссылка успешно обновлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LinkUpdateReport"
+        "401":
+          description: Не авторизован
+        "403":
+          description: Недостаточно прав
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Ссылка не найдена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Не удалось обновить ссылку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /subscription:
+    get:
+      summary: Получить все подписки
+      operationId: listSubscriptions
+      tags:
+        - Subscription
+      parameters:
+        - name: profileId
+          in: query
+          schema:
+            type: integer
+            format: int64
+          description: Показать подписки только из определённого профиля
+        - name: unread
+          in: query
+          schema:
+            type: boolean
+          description: Показать только подписки, содержащие непрочитанные сообщения
+      responses:
+        "200":
+          description: Подписки успешно получены
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SubscriptionInfo"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Профиль не найден или он не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      summary: Подписаться на ссылку
+      operationId: addSubscription
+      tags:
+        - Subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddSubscriptionRequest"
+      responses:
+        "201":
+          description: Подписка успешно добавлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionInfo"
+        "400":
+          description: Ошибка валидации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Профиль не найден или он не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Ссылка уже добавлена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Не удалось обновить ссылку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  
+  /subscription/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: ID подписки
+        schema:
+          type: integer
+          format: int64
+    get:
+      summary: Получить информацию о подписке
+      operationId: getSubscriptionInfo
+      tags:
+        - Subscription
+      responses:
+        "200":
+          description: Подписка успешно получена
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubscriptionInfo"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Подписка не найдена или пользователь не владеет ей
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      summary: Удалить подписку
+      operationId: deleteSubscription
+      tags:
+        - Subscription
+      responses:
+        "204":
+          description: Ссылка успешно удалена
+        "401":
+          description: Не авторизован
+        "404":
+          description: Подписка не найдена или пользователь не владеет ей
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      summary: Пометить все сообщения как прочитанные
+      operationId: markSubscriptionAsRead
+      tags:
+        - Subscription
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Не авторизован
+        "404":
+          description: Подписка не найдена или пользователь не владеет ей
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  
+  /feed:
+    get:
+      summary: Получить список подписок со счётчиком непрочитанных
+      operationId: getFeed
+      tags:
+        - Feed
+      parameters:
+        - name: profileId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: Показать подписки только из определённого профиля
+      responses:
+        "200":
+          description: Подписки успешно получены
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeedInfo"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Профиль не найден или он не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  
+  /feed/{id}:
+    get:
+      summary: Получить входящие
+      operationId: readFeed
+      tags:
+        - Feed
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID подписки
+        - name: page
+          in: query
+          schema:
+            type: integer
+            format: int32
+          description: Страница (по умолчанию 1)
+        - name: count
+          in: query
+          schema:
+            type: integer
+            format: int32
+          description: Количество объектов (по умолчанию 50)
+      responses:
+        "200":
+          description: Подписки успешно получены
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InboxItem"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Подписка не найдена или она не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /inbox/{id}:
+    get:
+      summary: Получить входящее сообщение
+      operationId: getInboxItem
+      tags:
+        - Inbox
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID входящего сообщения
+      responses:
+        "200":
+          description: Сообщение успешно получено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InboxItem"
+        "401":
+          description: Не авторизован
+        "404":
+          description: Сообщение не найдено или оно не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    patch:
+      summary: Обновить статус входящего сообщения
+      operationId: updateInboxItem
+      tags:
+        - Inbox
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID входящего сообщения
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInboxItemRequest"
+      responses:
+        "200":
+          description: Сообщение успешно обновлено
+        "401":
+          description: Не авторизован
+        "404":
+          description: Сообщение не найдено или оно не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      summary: Удалить входящее сообщение
+      operationId: deleteInboxItem
+      tags:
+        - Inbox
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID входящего сообщения
+      responses:
+        "204":
+          description: Сообщение успешно удалено
+        "401":
+          description: Не авторизован
+        "404":
+          description: Сообщение не найдено или оно не принадлежит этому пользователю
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSION_TOKEN
+    csrf:
+      type: apiKey
+      in: header
+      name: X-CSRF-TOKEN
+  schemas:
+    CreateSessionRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+
+    SessionInfo:
+      type: object
+      required:
+        - email
+        - role
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+
+    ApiError:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: Сообщение ошибки
+          examples:
+            - Internal server error
+
+    ValidationError:
+      allOf:
+        - $ref: "#/components/schemas/ApiError"
+        - type: object
+          required:
+            - errors
+          properties:
+            errors:
+              type: object
+              additionalProperties:
+                type: string
+              description: Описание неверных полей запроса
+              examples:
+                - email: "must not be null"
+                - password: "size must be between 8 and 256"
+
+    CreateProfileRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+
+    ProfileInfo:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+
+    UpdateProfileRequest:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+      additionalProperties: false
+
+    LinkInfo:
+      type: object
+      required:
+        - id
+        - url
+        - title
+        - fetchIn
+      properties:
+        id:
+          type: integer
+          format: int64
+        url:
+          type: string
+          format: uri
+        title:
+          type: string
+          format: text
+        messagesCount:
+          type: integer
+          format: int64
+        fetchedAt:
+          type: string
+          format: date-time
+        fetchInterval:
+          type: integer
+          format: int32
+        fetchIn:
+          type: integer
+          format: int32
+    
+    AddLinkRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri
+    
+    LinkUpdateReport:
+      type: object
+      required:
+        - id
+        - url
+        - title
+      properties:
+        id:
+          type: integer
+          format: int64
+        url:
+          type: string
+          format: uri
+        title:
+          type: string
+          format: text
+        messagesCount:
+          type: integer
+          format: int32
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/MessageInfo"
+
+    MessageInfo:
+      type: object
+      required:
+        - id
+        - customId
+        - publishedAt
+        - updatedAt
+        - title
+        - url
+      properties:
+        id:
+          type: integer
+          format: int64
+        customId:
+          type: string
+          format: text
+        publishedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        title:
+          type: string
+          format: text
+        url:
+          type: string
+          format: uri
+    
+    AddSubscriptionRequest:
+      type: object
+      required:
+        - profileId
+        - url
+        - name
+      properties:
+        profileId:
+          type: integer
+          format: int64
+        url:
+          type: string
+          format: uri
+        name:
+          type: string
+          format: text
+
+    SubscriptionInfo:
+      type: object
+      required:
+        - id
+        - profileId
+        - name
+        - link
+        - unreadCount
+      properties:
+        id:
+          type: integer
+          format: int64
+        profileId:
+          type: integer
+          format: int64
+        name:
+          type: string
+          format: text
+        link:
+          type: object
+          $ref: "#/components/schemas/LinkInfo"
+        unreadCount:
+          type: integer
+          format: int32
+
+    FeedInfo:
+      type: object
+      required:
+        - id
+        - name
+        - unreadCount
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          format: text
+        unreadCount:
+          type: integer
+          format: int32
+
+    InboxItem:
+      type: object
+      required:
+        - id
+        - title
+        - publishedAt
+        - updatedAt
+        - author
+        - categories
+        - url
+        - summary
+        - contents
+        - read
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+          format: text
+        publishedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        author:
+          type: string
+          format: text
+        categories:
+          type: array
+          items:
+            type: string
+            format: text
+        url:
+          type: string
+          format: uri
+        summary:
+          type: string
+          format: text
+        contents:
+          type: string
+          format: text
+        externalAttributes:
+          type: string
+          format: text
+        read:
+          type: boolean
+    
+    UpdateInboxItemRequest:
+      type: object
+      required:
+        - read
+      properties:
+        read:
+          type: boolean

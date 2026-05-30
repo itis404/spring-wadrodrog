@@ -1,0 +1,48 @@
+name: hungry-feed
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres
+    #ports:
+    #  - "5433:5432"
+    networks:
+      - hungry-feed
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: hungry_feed
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+  valkey:
+    image: valkey/valkey:9.1
+    container_name: valkey
+    #ports:
+    #  - "6379:6379"
+    volumes:
+      - valkey-data:/data
+    networks:
+      - hungry-feed
+
+  hungry-feed:
+    build:
+      context: .
+    container_name: hungry-feed
+    depends_on:
+      - postgres
+      - valkey
+    ports:
+      - "8080:8080"
+    networks:
+      - hungry-feed
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: valkey
+
+networks:
+  hungry-feed:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  valkey-data:

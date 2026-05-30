@@ -1,0 +1,13 @@
+type: folder
+model: folder
+id: fl_TPu5xz2234
+createdAt: 2026-05-25T12:45:38.404576951
+updatedAt: 2026-05-25T15:08:46.412400473
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers: []
+name: Feed
+sortPriority: 5000.0

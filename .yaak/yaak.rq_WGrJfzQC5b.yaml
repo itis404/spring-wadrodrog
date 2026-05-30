@@ -1,0 +1,32 @@
+type: http_request
+model: http_request
+id: rq_WGrJfzQC5b
+createdAt: 2026-05-23T20:17:59.088936671
+updatedAt: 2026-05-28T09:13:55.865377229
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_mHNDAejGnC
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "profileId": 1,
+      "url": "https://news.ycombinator.com/rss",
+      "name": "HN"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: rQmjgSJPCX
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: POST
+name: Add subscription
+sortPriority: 1500.0
+url: http://localhost:8080/api/v1/subscription
+urlParameters: []

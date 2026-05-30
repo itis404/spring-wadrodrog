@@ -1,0 +1,26 @@
+type: http_request
+model: http_request
+id: rq_S6cEDAx94b
+createdAt: 2026-05-20T20:49:16.484915260
+updatedAt: 2026-05-20T20:49:25.746947842
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_eCH3qNQiiu
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "name": "test"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: GET
+name: List profiles
+sortPriority: 0.001
+url: http://localhost:8080/api/v1/profile
+urlParameters: []

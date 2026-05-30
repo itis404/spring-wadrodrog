@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:with="content=~{::body},
+               scripts=~{::scripts},
+               styles=~{::styles}">
+<head th:replace="~{fragments/layout :: head(title='Вход', styles=${styles})}">
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/authentication.css}">
+    </th:block>
+</head>
+<body>
+    <main>
+        <div class="central-pane">
+            <h1>Вход в аккаунт</h1>
+            <p th:if="${param.error}" class="error">Неверная почта или пароль</p>
+            <form th:action="@{/login}" method="post">
+                <input type="hidden" th:name="${_csrf?.parameterName}" th:value="${_csrf?.token}"/>
+                <label>
+                    <span class="icon icon-mail"></span>
+                    <input type="email" name="username" placeholder="Электронная почта" required>
+                </label>
+                <label>
+                    <span class="icon icon-key"></span>
+                    <input type="password" name="password" placeholder="Пароль" required>
+                </label>
+                <button type="submit">Войти</button>
+            </form>
+            <p class="register"><a href="/register">Нет аккаунта?</a></p>
+        </div>
+    </main>
+</body>
+</html>

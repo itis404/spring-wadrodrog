@@ -1,0 +1,28 @@
+type: http_request
+model: http_request
+id: rq_AW9BpJB96z
+createdAt: 2026-05-22T19:55:14.160900837
+updatedAt: 2026-05-28T09:11:14.895599518
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_29dwn3F9p6
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "profile": 1,
+      "url": "https://news.ycombinator.com/rss",
+      "name": "test"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: POST
+name: Update link
+sortPriority: 2000.0
+url: http://localhost:8080/api/v1/link/3
+urlParameters: []

@@ -1,0 +1,30 @@
+type: http_request
+model: http_request
+id: rq_hbLWyLfyav
+createdAt: 2026-05-20T21:03:16.160280940
+updatedAt: 2026-05-20T21:03:29.573377762
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_eCH3qNQiiu
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "name": "tset"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: 2n2vDn4eQV
+method: PATCH
+name: Update profile
+sortPriority: 0.003
+url: http://localhost:8080/api/v1/profile/1
+urlParameters: []

@@ -1,0 +1,34 @@
+type: http_request
+model: http_request
+id: rq_q5YSogKVge
+createdAt: 2026-05-25T18:40:23.045162830
+updatedAt: 2026-05-25T18:44:25.443598422
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_NkepX67wpL
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "read": true
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: tYuBX28q38
+method: PATCH
+name: Update inbox
+sortPriority: 0.001
+url: http://localhost:8080/api/v1/inbox/33
+urlParameters:
+- enabled: true
+  name: ''
+  value: ''
+  id: Sr2P77Q7YA

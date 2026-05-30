@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title, styles)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="_csrf" th:content="${_csrf?.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf?.headerName}"/>
+    <title th:text="${title} + ' - ' + ${appName}"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/icons.css}">
+    <th:block th:replace="${styles} ?: ~{}"></th:block>
+    <th:block th:replace="${scripts} ?: ~{}"></th:block>
+</head>
+<body>
+    <main th:replace="${content} ?: ~{}"></main>
+    <script th:src="@{/js/common.js}"></script>
+</body>
+</html>

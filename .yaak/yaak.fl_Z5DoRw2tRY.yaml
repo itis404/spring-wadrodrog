@@ -1,0 +1,21 @@
+type: folder
+model: folder
+id: fl_Z5DoRw2tRY
+createdAt: 2026-05-11T11:03:02.678813557
+updatedAt: 2026-05-25T15:08:46.379066681
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: MZchU4Z2CT
+- enabled: true
+  name: ''
+  value: ''
+  id: Qjzhbb9XuD
+name: Session
+sortPriority: 1000.0
