@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      th:with="content=~{::body}, styles=~{::styles}">
+<head th:replace="~{fragments/layout :: head(title='Ошибка', styles=${styles})}">
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/error.css}">
+    </th:block>
+</head>
+<body>
+<main th:fragment="body">
+    <h1 th:text="${title}">Неизвестная ошибка</h1>
+    <p th:text="${message}">Что-то пошло не так</p>
+    <p><a th:href="@{/}">Вернуться на главную</a></p>
+</main>
+</body>
+</html>

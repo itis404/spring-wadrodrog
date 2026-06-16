@@ -1,0 +1,30 @@
+type: http_request
+model: http_request
+id: rq_LYTVJACYym
+createdAt: 2026-05-25T19:16:14.765530503
+updatedAt: 2026-05-25T19:17:04.292142968
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_NkepX67wpL
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "read": true
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: DELETE
+name: Delete inbox
+sortPriority: 0.002
+url: http://localhost:8080/api/v1/inbox/156
+urlParameters:
+- enabled: true
+  name: ''
+  value: ''
+  id: Sr2P77Q7YA

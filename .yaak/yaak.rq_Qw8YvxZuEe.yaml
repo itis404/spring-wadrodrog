@@ -1,0 +1,23 @@
+type: http_request
+model: http_request
+id: rq_Qw8YvxZuEe
+createdAt: 2026-05-17T09:55:21.413240516
+updatedAt: 2026-05-17T18:55:06.719957289
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_Z5DoRw2tRY
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "email": "john@example.com",
+      "password": "12345678"
+    }
+bodyType: null
+description: ''
+headers: []
+method: GET
+name: Info
+sortPriority: 2000.0
+url: http://localhost:8080/api/v1/session
+urlParameters: []

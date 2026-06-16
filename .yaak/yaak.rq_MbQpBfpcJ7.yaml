@@ -1,0 +1,27 @@
+type: http_request
+model: http_request
+id: rq_MbQpBfpcJ7
+createdAt: 2026-05-17T18:54:59.388584104
+updatedAt: 2026-05-25T15:08:46.338671937
+workspaceId: wk_YYeAtrZUdb
+folderId: null
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "email": "john@example.com",
+      "password": "12345678"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: z9K7isDAsK
+method: GET
+name: CSRF
+sortPriority: 0.0
+url: http://localhost:8080/api/v1/csrf
+urlParameters: []

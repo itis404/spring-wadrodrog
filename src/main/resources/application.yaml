@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: Hungry Feed
+
+  datasource:
+    url: "jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DATABASE:hungry_feed}"
+    username: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  session:
+    timeout: ${SESSION_TIMEOUT:14d}
+    redis:
+      namespace: hungry_feed:session
+
+  web:
+    error:
+      whitelabel:
+        enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        name: SESSION_TOKEN
+        secure: true
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    ru.itis.hungryfeed: ${LOG_LEVEL:INFO}
+
+app:
+  subscription-messages-limit: 50
+  external:
+    hacker-news:
+      search-url: https://news.ycombinator.com/item?id=
+      api-base-url: https://hacker-news.firebaseio.com/v0

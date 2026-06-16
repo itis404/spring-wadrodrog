@@ -1,0 +1,30 @@
+type: http_request
+model: http_request
+id: rq_8oqh6dNnJ8
+createdAt: 2026-05-23T18:03:18.401842855
+updatedAt: 2026-05-23T19:43:04.985457613
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_29dwn3F9p6
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "url": "https://habr.com/ru/rss/news/?fl=ru"
+    }
+bodyType: application/json
+description: ''
+headers:
+- enabled: true
+  name: Content-Type
+  value: application/json
+  id: rQmjgSJPCX
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: POST
+name: Add link
+sortPriority: 1500.0
+url: http://localhost:8080/api/v1/link
+urlParameters: []

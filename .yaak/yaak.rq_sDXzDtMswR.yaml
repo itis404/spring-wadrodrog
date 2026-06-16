@@ -1,0 +1,32 @@
+type: http_request
+model: http_request
+id: rq_sDXzDtMswR
+createdAt: 2026-05-23T18:47:19.587237538
+updatedAt: 2026-05-23T19:22:27.158918343
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_29dwn3F9p6
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "profile": 1,
+      "url": "https://news.ycombinator.com/rss",
+      "name": "test"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: GET
+name: Get link info
+sortPriority: 1000.0
+url: http://localhost:8080/api/v1/link/2
+urlParameters:
+- enabled: true
+  name: ''
+  value: ''
+  id: dVsvDkKQr3

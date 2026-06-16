@@ -1,0 +1,33 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color-scheme: light dark;
+    --text: light-dark(#000000, #ffffff);
+    --text-important: light-dark(#ea3b27, #f2e829);
+    --bg: light-dark(#eee, #161616);
+}
+
+a {
+    text-decoration: none;
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+button {
+    font-size: 16px;
+    padding: 4px 12px 4px 12px;
+    border: 2px solid #37a1cc;
+    background-color: light-dark(#64d1fc, #295668);
+
+    &:hover {
+        background-color: light-dark(#96dcf7, #33687c);
+    }
+
+    &:active {
+        background-color: light-dark(#91c2d6, #1a3c49);
+    }
+}
+
+input:invalid {
+    border-color: var(--text-important);
+}

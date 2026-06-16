@@ -1,0 +1,36 @@
+type: http_request
+model: http_request
+id: rq_HGfqCyFS2N
+createdAt: 2026-05-24T08:20:10.514571275
+updatedAt: 2026-05-25T08:31:15.527749024
+workspaceId: wk_YYeAtrZUdb
+folderId: fl_mHNDAejGnC
+authentication: {}
+authenticationType: null
+body:
+  text: |-
+    {
+      "profileId": 1,
+      "url": "https://github.com/ruffle-rs/ruffle/releases.atom",
+      "name": "test sub"
+    }
+bodyType: null
+description: ''
+headers:
+- enabled: true
+  name: ''
+  value: ''
+  id: ZfsWisUHpv
+method: DELETE
+name: Delete subscription
+sortPriority: 1500.003
+url: http://localhost:8080/api/v1/subscription/5
+urlParameters:
+- enabled: true
+  name: profileId
+  value: '1'
+  id: EFMFjP7rns
+- enabled: true
+  name: ''
+  value: ''
+  id: AUeYey3EvP
